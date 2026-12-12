@@ -1,17 +1,34 @@
-# campus-app — final project template
+# Thesis Topics — dv-angelina-ivleva-2696 campus platform
 
-> **CSS4003 DevOps 2 — Final Project template (Narxoz University).** Click **“Use this template”** to create your own public repo.
-> Assignment: [final-project.pdf](https://weeebdev-edu.github.io/css4003/pdfs/final-project.pdf) · Rubric: [final-project-rubric.pdf](https://weeebdev-edu.github.io/css4003/pdfs/final-project-rubric.pdf) · Report template: [final-project-report-template.pdf](https://weeebdev-edu.github.io/css4003/pdfs/final-project-report-template.pdf) · Free tier guide: [free-tier-guide.pdf](https://weeebdev-edu.github.io/css4003/pdfs/free-tier-guide.pdf)
+CSS4003 DevOps 2 final project (Narxoz University). A small web service for
+**thesis topics** (title and description, with an optional attachment), deployed
+and operated on a production-style platform: Terraform, k3s, self-hosted
+PostgreSQL, secrets in a cloud secret manager, CI/CD with security gates,
+Prometheus/Grafana monitoring and Loki logging.
 
+Built from the course template
+[weeebdev-edu/css4003-final-project](https://github.com/weeebdev-edu/css4003-final-project).
 
-A small, production-shaped web service that you **deploy and operate** for your
-final project. The app is done for you, already observable and configurable.
-Your job is everything around it: infrastructure, containers, orchestration,
-CI/CD, secrets, monitoring, logging, security and the database.
+## My variant
 
-Click **Use this template** to create your own repository (public, so it works
-as a portfolio). Read your course's final-project assignment for the exact
-requirements and your personal variant.
+| Field | Value | Where it is applied |
+|---|---|---|
+| theme | Thesis topics | `APP_NAME`, items are thesis topics, this README |
+| resource_prefix | `dv-angelina-ivleva-2696` | every cloud and Kubernetes resource name |
+| vpc_cidr | `10.70.0.0/16` | VPC and subnets (Terraform) |
+| db_engine | postgresql | self-hosted PostgreSQL in the cluster |
+| clickhouse_required | no | ClickHouse not deployed |
+| cluster | k3s-1-node | k3s server VM built by Terraform |
+| logging_stack | loki-alloy | Grafana Loki + Grafana Alloy in the cluster |
+| password_min_length | 12 | DB password policy, `PASSWORD_MIN_LENGTH`, CI password check |
+| password_require_symbol | yes | DB password policy, CI password check |
+| hpa_cpu_target | 60 % | HorizontalPodAutoscaler |
+| alert_error_rate_pct | 2 % | 5xx error-rate alert rule |
+| alert_p95_ms | 400 ms | p95 latency alert rule |
+| backup_cron_utc | `11 2 * * *` | backup CronJob schedule |
+| backup_retention_days | 30 | lifecycle rule on the backup bucket |
+
+The "Where it is applied" column gets links to the exact files as each part lands.
 
 ## What the app does
 
