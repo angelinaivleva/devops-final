@@ -25,7 +25,8 @@ runs:
         REPO: ${{ github.repository }}
       run: |
         set -euo pipefail
-        script="set -euo pipefail
+        # SSM runs this with /bin/sh (dash): no pipefail here; ops/deploy.sh itself is bash.
+        script="set -eu
         export KUBECONFIG=/etc/rancher/k3s/k3s.yaml HOME=/root
         rm -rf /opt/campus && git init -q /opt/campus && cd /opt/campus
         git fetch -q --depth 1 https://github.com/${REPO}.git ${REF} && git checkout -q FETCH_HEAD
