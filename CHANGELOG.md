@@ -6,6 +6,10 @@ and this project uses [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Security
+- Pin `requests==2.34.2` (transitive via google-cloud-storage). The first attempt pinned 2.31.0 and
+  was blocked by the required `dependency-audit (pip-audit)` gate (3 advisories).
+
 ### Fixed
 - `CampusDatabaseDown` now also fires when `pg_up` is missing: with PostgreSQL stopped the exporter
   and the app stop reporting, so the alert never fired in the alert drill (only `CampusAppDown` did).
