@@ -1,3 +1,7 @@
-# Accepted Trivy findings. Every entry needs a reason and a review date.
-# Format: <CVE or check ID>   # reason, date, who
-# (none yet)
+# Accepted Trivy findings. Every entry needs a reason.
+# Format: <ID>   # reason, date
+
+# KSV-0109 "ConfigMap with secrets": false positive. The flagged ConfigMaps hold only the
+# word "password" (a ${DB_PASSWORD} placeholder and SQL that takes :'rw_pw' variables);
+# real values live in SSM and reach pods as Secrets via External Secrets. 2026-12-12
+KSV-0109

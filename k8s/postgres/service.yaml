@@ -1,0 +1,14 @@
+# ClusterIP only: PostgreSQL is reachable inside the cluster, never from the internet.
+apiVersion: v1
+kind: Service
+metadata:
+  name: dv-angelina-ivleva-2696-postgres
+  labels:
+    app.kubernetes.io/name: dv-angelina-ivleva-2696-postgres
+spec:
+  selector:
+    app.kubernetes.io/name: dv-angelina-ivleva-2696-postgres
+  ports:
+    - name: postgres
+      port: 5432
+      targetPort: 5432
