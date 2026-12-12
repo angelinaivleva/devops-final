@@ -7,6 +7,9 @@ and this project uses [Semantic Versioning](https://semver.org/).
 ## [Unreleased]
 
 ### Added
+- README: architecture diagram, deploy from zero, CI/CD, rollback, operations, troubleshooting;
+  variant table links to the files that apply each value.
+- ADRs 0001–0005 in `docs/adr/`, cost and teardown notes in `docs/cost.md`.
 - Monitoring: kube-prometheus-stack (Prometheus 7-day retention, Alertmanager, Grafana at `/grafana`),
   postgres-exporter as `app_ro`, app ServiceMonitor, alert rules (5xx > 2 %, p95 > 400 ms, app down,
   restarts, DB down, disk), dashboard JSON in `k8s/monitoring/dashboards/`.
