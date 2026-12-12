@@ -7,6 +7,10 @@ and this project uses [Semantic Versioning](https://semver.org/).
 ## [Unreleased]
 
 ### Added
+- Monitoring: kube-prometheus-stack (Prometheus 7-day retention, Alertmanager, Grafana at `/grafana`),
+  postgres-exporter as `app_ro`, app ServiceMonitor, alert rules (5xx > 2 %, p95 > 400 ms, app down,
+  restarts, DB down, disk), dashboard JSON in `k8s/monitoring/dashboards/`.
+- Logging: Grafana Loki (7-day retention) + Grafana Alloy shipping all pod logs.
 - CD: merge to main builds, pushes `<git-sha>` to ECR and deploys it; tag `vX.Y.Z` adds the semver
   tag, creates a GitHub Release and deploys to `prod` after approval; one-click `rollback` workflow.
   AWS access via GitHub OIDC, deploys via SSM Run Command.

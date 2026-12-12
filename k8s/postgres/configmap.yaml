@@ -37,6 +37,8 @@ data:
     ALTER DEFAULT PRIVILEGES FOR ROLE admin IN SCHEMA public GRANT SELECT, INSERT, UPDATE, DELETE ON TABLES TO app_rw;
     ALTER DEFAULT PRIVILEGES FOR ROLE admin IN SCHEMA public GRANT USAGE, SELECT ON SEQUENCES TO app_rw;
     ALTER DEFAULT PRIVILEGES FOR ROLE admin IN SCHEMA public GRANT SELECT ON TABLES TO app_ro;
+    -- read-only server statistics for the Prometheus postgres-exporter, which connects as app_ro
+    GRANT pg_monitor TO app_ro;
   # Variant policy (min 12, symbol required) checked before any password reaches the DB.
   # PostgreSQL's passwordcheck enforces the length on the server; the symbol rule is enforced here.
   check-policy.sh: |
