@@ -139,6 +139,7 @@ kubectl -n dv-angelina-ivleva-2696 rollout undo deployment/dv-angelina-ivleva-26
 | health check | `ops/healthcheck.sh http://<ip>` |
 | backup now | `ops/backup.sh` (the CronJob runs daily at 02:11 UTC) |
 | restore latest backup | `ops/restore.sh` (or `ops/restore.sh campus-<timestamp>.sql.gz`) |
+| collect report evidence (read-only) | `ops/collect-evidence.sh http://<ip> > evidence.txt` |
 | rotate a secret | `ops/set-secrets.sh rotate db-app-rw-password`; wait 1 min (External Secrets refresh); re-run the `db-roles` Job (`kubectl -n dv-angelina-ivleva-2696 delete job dv-angelina-ivleva-2696-db-roles; kubectl apply -f k8s/jobs/db-roles.yaml`) to set the new password in PostgreSQL; then `kubectl -n dv-angelina-ivleva-2696 rollout restart deploy/dv-angelina-ivleva-2696-app` (zero downtime, 2 replicas + PDB) |
 | stop / start the node (save credits) | `aws ec2 stop-instances --instance-ids $(terraform -chdir=terraform output -raw instance_id)` / `start-instances` |
 | shell on the node | `aws ssm start-session --target <instance-id>` (needs the Session Manager plugin) |
