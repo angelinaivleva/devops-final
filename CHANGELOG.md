@@ -6,6 +6,11 @@ and this project uses [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Fixed
+- `CampusDatabaseDown` now also fires when `pg_up` is missing: with PostgreSQL stopped the exporter
+  and the app stop reporting, so the alert never fired in the alert drill (only `CampusAppDown` did).
+- README: the secret rotation steps include re-running the `db-roles` Job and restarting the app.
+
 ## [0.1.0] - 2026-12-12
 
 ### Added
