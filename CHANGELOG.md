@@ -6,6 +6,9 @@ and this project uses [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+- `docs/cost.md`: AWS Pricing Calculator estimate (90.38 USD/month at 24/7) with the shared link.
+
 ## [1.0.0] - 2026-12-12
 
 First stable release of the platform: all variant requirements, gates, CD with prod approval,
