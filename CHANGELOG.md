@@ -6,6 +6,11 @@ and this project uses [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-12-12
+
+First stable release of the platform: all variant requirements, gates, CD with prod approval,
+monitoring, logging, backups and drills in place.
+
 ### Added
 - `ops/collect-evidence.sh`: read-only dump of cluster, registry, network, DB policy, secret
   metadata (no values), backups and identity, for audits and the project report.
@@ -56,6 +61,7 @@ and this project uses [Semantic Versioning](https://semver.org/).
 ### Changed
 - Default `APP_NAME` is now "Thesis Topics".
 
-[Unreleased]: https://github.com/angelinaivleva/dv-angelina-ivleva-2696-campus-platform/compare/v0.2.0...HEAD
+[Unreleased]: https://github.com/angelinaivleva/dv-angelina-ivleva-2696-campus-platform/compare/v1.0.0...HEAD
+[1.0.0]: https://github.com/angelinaivleva/dv-angelina-ivleva-2696-campus-platform/compare/v0.2.0...v1.0.0
 [0.2.0]: https://github.com/angelinaivleva/dv-angelina-ivleva-2696-campus-platform/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/angelinaivleva/dv-angelina-ivleva-2696-campus-platform/releases/tag/v0.1.0
