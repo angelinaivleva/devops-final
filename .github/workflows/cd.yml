@@ -1,0 +1,45 @@
+# CD: every merge to main builds the image, pushes it to ECR tagged with the git SHA,
+# and deploys that SHA to the cluster. AWS access through OIDC: no stored keys.
+name: cd
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+  id-token: write # OIDC token for AWS
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+env:
+  AWS_REGION: eu-central-1
+  ECR_REPOSITORY: dv-angelina-ivleva-2696-app
+
+jobs:
+  build-push-deploy:
+    runs-on: ubuntu-latest
+    environment: staging
+    steps:
+      - uses: actions/checkout@v4
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.AWS_ROLE_ARN }}
+          aws-region: ${{ env.AWS_REGION }}
+      - id: ecr
+        uses: aws-actions/amazon-ecr-login@v2
+      - name: Build and push (tag = git SHA)
+        env:
+          IMAGE: ${{ steps.ecr.outputs.registry }}/${{ env.ECR_REPOSITORY }}:${{ github.sha }}
+        run: |
+          docker build -t "$IMAGE" .
+          docker push "$IMAGE"
+          echo "pushed $IMAGE" >> "$GITHUB_STEP_SUMMARY"
+      - uses: ./.github/actions/deploy
+        with:
+          tag: ${{ github.sha }}
+          version: main-${{ github.sha }}
+          ref: ${{ github.sha }}
+          instance-id: ${{ vars.K3S_INSTANCE_ID }}

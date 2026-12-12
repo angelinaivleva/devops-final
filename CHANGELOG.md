@@ -7,6 +7,9 @@ and this project uses [Semantic Versioning](https://semver.org/).
 ## [Unreleased]
 
 ### Added
+- CD: merge to main builds, pushes `<git-sha>` to ECR and deploys it; tag `vX.Y.Z` adds the semver
+  tag, creates a GitHub Release and deploys to `prod` after approval; one-click `rollback` workflow.
+  AWS access via GitHub OIDC, deploys via SSM Run Command.
 - Kubernetes manifests (Kustomize): app Deployment (2 replicas, probes, limits), Service, Traefik
   Ingress, HPA at 60 % CPU, PDB; PostgreSQL 18 StatefulSet with PVC and passwordcheck (min 12);
   roles admin / app_rw / app_ro; External Secrets from SSM; nightly backup CronJob (02:11 UTC) to S3.
