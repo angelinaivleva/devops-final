@@ -68,9 +68,10 @@ grafana:
     hosts: []
   persistence:
     enabled: false   # dashboards and datasources are provisioned from git
+  # 256Mi was too small: Grafana 12 was OOM-killed (exit 137) while serving the UI.
   resources:
-    requests: { cpu: 20m, memory: 128Mi }
-    limits: { memory: 256Mi }
+    requests: { cpu: 50m, memory: 256Mi }
+    limits: { memory: 600Mi }
   sidecar:
     dashboards:
       enabled: true
