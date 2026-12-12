@@ -7,6 +7,10 @@ and this project uses [Semantic Versioning](https://semver.org/).
 ## [Unreleased]
 
 ### Added
+- Kubernetes manifests (Kustomize): app Deployment (2 replicas, probes, limits), Service, Traefik
+  Ingress, HPA at 60 % CPU, PDB; PostgreSQL 18 StatefulSet with PVC and passwordcheck (min 12);
+  roles admin / app_rw / app_ro; External Secrets from SSM; nightly backup CronJob (02:11 UTC) to S3.
+- Ops scripts: deploy, get-kubeconfig, cluster-bootstrap, backup, restore, healthcheck.
 - Terraform for AWS: VPC 10.70.0.0/16 with public/private subnets, k3s VM bootstrapped by
   cloud-init, ECR, S3 buckets with 30-day backup expiry, SSM secret placeholders, GitHub OIDC role.
 - `ops/set-secrets.sh` to set and rotate secrets in SSM Parameter Store.

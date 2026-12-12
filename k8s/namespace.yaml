@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: dv-angelina-ivleva-2696
+  labels:
+    campus/ecr-pull: "true" # the node's timer keeps the ecr-pull secret fresh here
+    pod-security.kubernetes.io/enforce: baseline

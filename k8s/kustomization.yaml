@@ -1,0 +1,26 @@
+# Everything the app needs in the cluster. Applied by ops/deploy.sh:
+#   ops/deploy.sh <image>   e.g. ops/deploy.sh 123456789012.dkr.ecr.eu-central-1.amazonaws.com/dv-angelina-ivleva-2696-app:<git-sha>
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: dv-angelina-ivleva-2696
+labels:
+  - pairs:
+      app.kubernetes.io/part-of: dv-angelina-ivleva-2696
+    includeSelectors: false
+resources:
+  - namespace.yaml
+  - secrets/cluster-secret-store.yaml
+  - secrets/external-secrets.yaml
+  - postgres/configmap.yaml
+  - postgres/service.yaml
+  - postgres/statefulset.yaml
+  - app/configmap.yaml
+  - app/deployment.yaml
+  - app/service.yaml
+  - app/ingress.yaml
+  - app/hpa.yaml
+  - app/pdb.yaml
+  - backup/cronjob.yaml
+images:
+  - name: campus-app
+    newName: campus-app # replaced by ops/deploy.sh with the ECR image (SHA or semver tag)

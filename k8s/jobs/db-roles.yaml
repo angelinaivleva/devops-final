@@ -1,0 +1,50 @@
+# Creates/updates roles, grants and the schema. Re-run on every deploy and after a
+# password rotation (ops/deploy.sh deletes and recreates it). Idempotent.
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: dv-angelina-ivleva-2696-db-roles
+  namespace: dv-angelina-ivleva-2696
+spec:
+  backoffLimit: 6
+  ttlSecondsAfterFinished: 3600
+  template:
+    spec:
+      restartPolicy: OnFailure
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 999
+        runAsGroup: 999
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: roles
+          image: postgres:18.7
+          command: ["/bin/sh", "-c"]
+          args:
+            - |
+              set -eu
+              until pg_isready -h dv-angelina-ivleva-2696-postgres -U admin -d campus; do sleep 2; done
+              sh /sql/check-policy.sh
+              psql -h dv-angelina-ivleva-2696-postgres -U admin -d campus -v rw_pw="$RW_PW" -v ro_pw="$RO_PW" -f /sql/roles.sql
+          env:
+            - name: PGPASSWORD
+              valueFrom: { secretKeyRef: { name: dv-angelina-ivleva-2696-db-secrets, key: admin-password } }
+            - name: RW_PW
+              valueFrom: { secretKeyRef: { name: dv-angelina-ivleva-2696-db-secrets, key: app-rw-password } }
+            - name: RO_PW
+              valueFrom: { secretKeyRef: { name: dv-angelina-ivleva-2696-db-secrets, key: app-ro-password } }
+          resources:
+            requests: { cpu: 50m, memory: 64Mi }
+            limits: { cpu: 500m, memory: 128Mi }
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: { drop: ["ALL"] }
+          volumeMounts:
+            - { name: sql, mountPath: /sql }
+      volumes:
+        - name: sql
+          configMap:
+            name: dv-angelina-ivleva-2696-db-roles
