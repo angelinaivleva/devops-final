@@ -39,7 +39,12 @@ spec:
           annotations:
             summary: "{{ $labels.pod }} restarted more than twice in 15 minutes"
         - alert: CampusDatabaseDown
-          expr: pg_up == 0 or min(db_up{namespace="dv-angelina-ivleva-2696"}) == 0
+          # pg_up and db_up both disappear while PostgreSQL is down (the exporter scrape fails and the
+          # app pods turn NotReady), so a missing pg_up counts as down too.
+          expr: |
+            pg_up == 0
+              or absent(pg_up)
+              or min(db_up{namespace="dv-angelina-ivleva-2696"}) == 0
           for: 1m
           labels: { severity: critical }
           annotations:
