@@ -31,6 +31,8 @@ and this project uses [Semantic Versioning](https://semver.org/).
 - `CHANGELOG.md`.
 
 ### Fixed
+- k3s node moved from `c7i-flex.large` (4 GB) to `m7i-flex.large` (8 GB): with monitoring and logging installed the node ran out of memory and the API stopped answering.
+- Grafana memory limit raised to 600 Mi; 256 Mi got it OOM-killed (exit 137) and broke the UI.
 - CD deploy step runs under /bin/sh on the node: no `pipefail` in the SSM script (#13).
 - GitHub OIDC trust policy accepts the ID-based `sub` claim (`owner@id/repo@id`), so CD can assume its AWS role (#11).
 

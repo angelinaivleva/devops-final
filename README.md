@@ -45,7 +45,7 @@ flowchart LR
     subgraph vpc[VPC 10.70.0.0/16]
       subgraph pub[Public subnet 10.70.1.0/24]
         eip --> traefik
-        subgraph node[EC2 c7i-flex.large: k3s single node]
+        subgraph node[EC2 m7i-flex.large: k3s single node]
           traefik[Traefik ingress] --> app[app Deployment<br/>2-5 pods, HPA 60 %]
           traefik --> grafana[Grafana]
           app --> pg[(PostgreSQL 18<br/>StatefulSet + PVC<br/>ClusterIP only)]

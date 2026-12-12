@@ -18,7 +18,7 @@ the Kubernetes API to the internet (it is open only to the admin IP).
 ## Alternatives
 - **Open 6443 to GitHub's IP ranges:** thousands of CIDRs, changing; a large attack surface.
 - **Self-hosted runner on the node:** simple, but runs arbitrary workflow code on the production node.
-- **Argo CD (GitOps pull):** good practice, but another component in 4 GB of RAM.
+- **Argo CD (GitOps pull):** good practice, but another component on a single 8 GB node.
 
 ## Consequences
 - No inbound access is needed for CI; every deploy is logged in SSM and CloudTrail.
