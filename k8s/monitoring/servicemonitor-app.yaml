@@ -1,0 +1,14 @@
+# Prometheus scrapes /metrics of every app pod (each replica separately).
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: dv-angelina-ivleva-2696-app
+  namespace: dv-angelina-ivleva-2696
+spec:
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: dv-angelina-ivleva-2696-app
+  endpoints:
+    - port: http
+      path: /metrics
+      interval: 15s

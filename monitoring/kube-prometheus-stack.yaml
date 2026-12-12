@@ -1,0 +1,102 @@
+# Prometheus + Alertmanager + Grafana + node-exporter + kube-state-metrics.
+# Installed by ops/install-observability.sh (chart kube-prometheus-stack 96.2.1).
+fullnameOverride: dv-angelina-ivleva-2696-mon
+
+# k3s runs these inside the server process; there is nothing separate to scrape.
+kubeEtcd: { enabled: false }
+kubeControllerManager: { enabled: false }
+kubeScheduler: { enabled: false }
+kubeProxy: { enabled: false }
+
+prometheus:
+  prometheusSpec:
+    retention: 7d            # enough for the project and the defence; keeps disk small
+    retentionSize: 4GB
+    scrapeInterval: 15s
+    # pick up ServiceMonitors/PrometheusRules from every namespace, not only this release
+    serviceMonitorSelectorNilUsesHelmValues: false
+    podMonitorSelectorNilUsesHelmValues: false
+    ruleSelectorNilUsesHelmValues: false
+    resources:
+      requests: { cpu: 100m, memory: 400Mi }
+      limits: { memory: 900Mi }
+    storageSpec:
+      volumeClaimTemplate:
+        spec:
+          storageClassName: local-path
+          accessModes: ["ReadWriteOnce"]
+          resources:
+            requests:
+              storage: 5Gi
+
+alertmanager:
+  alertmanagerSpec:
+    resources:
+      requests: { cpu: 10m, memory: 32Mi }
+      limits: { memory: 128Mi }
+
+prometheusOperator:
+  resources:
+    requests: { cpu: 20m, memory: 64Mi }
+    limits: { memory: 256Mi }
+
+kube-state-metrics:
+  resources:
+    requests: { cpu: 10m, memory: 32Mi }
+    limits: { memory: 128Mi }
+
+prometheus-node-exporter:
+  resources:
+    requests: { cpu: 10m, memory: 24Mi }
+    limits: { memory: 64Mi }
+
+grafana:
+  fullnameOverride: dv-angelina-ivleva-2696-grafana
+  admin:
+    existingSecret: dv-angelina-ivleva-2696-grafana-admin   # synced from SSM by External Secrets
+    userKey: admin-user
+    passwordKey: admin-password
+  grafana.ini:
+    server:
+      root_url: "%(protocol)s://%(domain)s/grafana"
+      serve_from_sub_path: true
+  ingress:
+    enabled: true
+    ingressClassName: traefik
+    path: /grafana
+    pathType: Prefix
+    hosts: []
+  persistence:
+    enabled: false   # dashboards and datasources are provisioned from git
+  resources:
+    requests: { cpu: 20m, memory: 128Mi }
+    limits: { memory: 256Mi }
+  sidecar:
+    dashboards:
+      enabled: true
+      label: grafana_dashboard
+      searchNamespace: ALL
+  # Reporting connection to PostgreSQL uses the read-only role app_ro.
+  envValueFrom:
+    PG_RO_PASSWORD:
+      secretKeyRef:
+        name: dv-angelina-ivleva-2696-grafana-db
+        key: password
+  additionalDataSources:
+    - name: Loki
+      uid: loki
+      type: loki
+      access: proxy
+      url: http://dv-angelina-ivleva-2696-loki.dv-angelina-ivleva-2696-monitoring.svc:3100
+    - name: PostgreSQL (app_ro)
+      uid: postgres
+      type: grafana-postgresql-datasource
+      access: proxy
+      url: dv-angelina-ivleva-2696-postgres.dv-angelina-ivleva-2696.svc:5432
+      user: app_ro
+      jsonData:
+        database: campus
+        sslmode: disable
+        postgresVersion: 1800
+      secureJsonData:
+        password: $PG_RO_PASSWORD

@@ -1,0 +1,18 @@
+# PostgreSQL metrics (pg_up, connections, db size) as the read-only role app_ro
+# (granted pg_monitor). Chart prometheus-postgres-exporter 8.4.0.
+fullnameOverride: dv-angelina-ivleva-2696-pg-exporter
+config:
+  datasource:
+    host: dv-angelina-ivleva-2696-postgres.dv-angelina-ivleva-2696.svc
+    port: "5432"
+    user: app_ro
+    database: campus
+    sslmode: disable
+    passwordSecret:
+      name: dv-angelina-ivleva-2696-pg-exporter
+      key: password
+serviceMonitor:
+  enabled: true
+resources:
+  requests: { cpu: 10m, memory: 32Mi }
+  limits: { memory: 128Mi }

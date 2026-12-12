@@ -1,0 +1,54 @@
+# Variant thresholds: alert_error_rate_pct = 2, alert_p95_ms = 400.
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: dv-angelina-ivleva-2696-alerts
+  namespace: dv-angelina-ivleva-2696
+spec:
+  groups:
+    - name: dv-angelina-ivleva-2696-app
+      rules:
+        - alert: CampusHighErrorRate
+          expr: |
+            100 * sum(rate(http_requests_total{namespace="dv-angelina-ivleva-2696", status=~"5.."}[5m]))
+              / clamp_min(sum(rate(http_requests_total{namespace="dv-angelina-ivleva-2696"}[5m])), 1e-9) > 2
+          for: 2m
+          labels: { severity: critical }
+          annotations:
+            summary: "5xx error rate above 2 %"
+            description: "{{ $value | printf \"%.1f\" }} % of requests fail with 5xx (threshold 2 %)."
+        - alert: CampusHighLatencyP95
+          expr: |
+            histogram_quantile(0.95,
+              sum by (le) (rate(http_request_duration_seconds_bucket{namespace="dv-angelina-ivleva-2696", route!="/metrics"}[5m]))
+            ) > 0.4
+          for: 5m
+          labels: { severity: warning }
+          annotations:
+            summary: "p95 latency above 400 ms"
+            description: "p95 is {{ $value | humanizeDuration }} (threshold 400 ms)."
+        - alert: CampusAppDown
+          expr: sum(up{namespace="dv-angelina-ivleva-2696", service="dv-angelina-ivleva-2696-app"}) == 0 or absent(up{namespace="dv-angelina-ivleva-2696", service="dv-angelina-ivleva-2696-app"})
+          for: 2m
+          labels: { severity: critical }
+          annotations:
+            summary: "No app pod answers on /metrics"
+        - alert: CampusPodRestarting
+          expr: increase(kube_pod_container_status_restarts_total{namespace="dv-angelina-ivleva-2696"}[15m]) > 2
+          labels: { severity: warning }
+          annotations:
+            summary: "{{ $labels.pod }} restarted more than twice in 15 minutes"
+        - alert: CampusDatabaseDown
+          expr: pg_up == 0 or min(db_up{namespace="dv-angelina-ivleva-2696"}) == 0
+          for: 1m
+          labels: { severity: critical }
+          annotations:
+            summary: "PostgreSQL is down or unreachable from the app"
+        - alert: NodeDiskAlmostFull
+          expr: |
+            100 * (1 - node_filesystem_avail_bytes{mountpoint="/", fstype!="tmpfs"}
+                     / node_filesystem_size_bytes{mountpoint="/", fstype!="tmpfs"}) > 85
+          for: 10m
+          labels: { severity: warning }
+          annotations:
+            summary: "Node root disk more than 85 % full"
