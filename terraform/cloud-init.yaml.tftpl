@@ -1,0 +1,44 @@
+#cloud-config
+# Bootstraps the k3s server. Runs once on first boot; everything is idempotent.
+package_update: true
+packages: [curl, unzip, jq, postgresql-client]
+
+write_files:
+  - path: /usr/local/bin/ecr-pull-secret.sh
+    permissions: "0755"
+    content: |
+      #!/usr/bin/env bash
+      # Refreshes the ECR pull secret in every app namespace (ECR tokens last 12 h).
+      # Credentials come from the instance role; no keys on the VM.
+      set -euo pipefail
+      export KUBECONFIG=/etc/rancher/k3s/k3s.yaml
+      TOKEN="$(aws ecr get-login-password --region ${region})"
+      for ns in $(kubectl get ns -l campus/ecr-pull=true -o jsonpath='{.items[*].metadata.name}'); do
+        kubectl -n "$ns" create secret docker-registry ecr-pull \
+          --docker-server=${registry} --docker-username=AWS --docker-password="$TOKEN" \
+          --dry-run=client -o yaml | kubectl apply -f -
+      done
+  - path: /etc/systemd/system/ecr-pull-secret.service
+    content: |
+      [Unit]
+      Description=Refresh ECR pull secret
+      After=k3s.service
+      [Service]
+      Type=oneshot
+      ExecStart=/usr/local/bin/ecr-pull-secret.sh
+  - path: /etc/systemd/system/ecr-pull-secret.timer
+    content: |
+      [Unit]
+      Description=Refresh ECR pull secret every 6 hours
+      [Timer]
+      OnBootSec=2min
+      OnUnitActiveSec=6h
+      [Install]
+      WantedBy=timers.target
+
+runcmd:
+  - [bash, -c, "curl -sSfL -o /tmp/awscliv2.zip https://awscli.amazonaws.com/awscli-exe-linux-x86_64.zip && unzip -q /tmp/awscliv2.zip -d /tmp && /tmp/aws/install --update"]
+  - [bash, -c, "curl -sfL https://get.k3s.io | INSTALL_K3S_EXEC='server --tls-san ${public_ip} --write-kubeconfig-mode 600' sh -"]
+  - [bash, -c, "curl -fsSL https://raw.githubusercontent.com/helm/helm/main/scripts/get-helm-3 | bash"]
+  - [systemctl, daemon-reload]
+  - [systemctl, enable, --now, ecr-pull-secret.timer]
