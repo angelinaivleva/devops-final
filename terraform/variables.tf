@@ -51,6 +51,12 @@ variable "github_repository" {
   default     = "angelinaivleva/dv-angelina-ivleva-2696-campus-platform"
 }
 
+variable "github_repository_ids" {
+  description = "owner@owner_id/repo@repo_id as GitHub now writes it in the OIDC sub claim (IDs survive renames)."
+  type        = string
+  default     = "angelinaivleva@239139820/dv-angelina-ivleva-2696-campus-platform@1493984810"
+}
+
 variable "backup_retention_days" {
   description = "Variant backup_retention_days: backups expire after this many days."
   type        = number

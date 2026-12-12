@@ -23,5 +23,8 @@ and this project uses [Semantic Versioning](https://semver.org/).
 - Variant table and "Thesis topics" theme in the README.
 - `CHANGELOG.md`.
 
+### Fixed
+- GitHub OIDC trust policy accepts the ID-based `sub` claim (`owner@id/repo@id`), so CD can assume its AWS role (#11).
+
 ### Changed
 - Default `APP_NAME` is now "Thesis Topics".
