@@ -4,7 +4,7 @@ Region `eu-central-1`. Paid from the AWS Free plan credits.
 
 | Resource | Size | Billing | Notes |
 |---|---|---|---|
-| EC2 `c7i-flex.large` | 1 node | per hour while running | stopped when not working |
+| EC2 `m7i-flex.large` (8 GB) | 1 node | per hour while running | stopped when not working |
 | EBS gp3 | 30 GB | per GB-month | encrypted root disk |
 | Public IPv4 (Elastic IP) | 1 | per hour, also while the node is stopped | |
 | S3 | backups, attachments, state | per GB-month | backups expire after 30 days |
