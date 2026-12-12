@@ -1,0 +1,7 @@
+# Copy to backend.hcl (not committed is fine, it holds no secrets) and run:
+#   terraform init -backend-config=backend.hcl
+bucket       = "dv-angelina-ivleva-2696-tfstate"
+key          = "platform/terraform.tfstate"
+region       = "eu-central-1"
+use_lockfile = true
+encrypt      = true
