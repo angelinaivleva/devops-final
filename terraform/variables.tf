@@ -29,9 +29,9 @@ variable "private_subnet_cidr" {
 }
 
 variable "instance_type" {
-  description = "k3s server VM. k3s + PostgreSQL + Prometheus/Grafana/Loki need about 4 GB RAM."
+  description = "k3s server VM. k3s + PostgreSQL + Prometheus/Grafana/Loki need more than 4 GB RAM (4 GB ran out of memory)."
   type        = string
-  default     = "c7i-flex.large"
+  default     = "m7i-flex.large"
 }
 
 variable "root_volume_gb" {

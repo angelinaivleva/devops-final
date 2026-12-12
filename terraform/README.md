@@ -6,7 +6,7 @@ prefix `dv-angelina-ivleva-2696` on every name.
 | File | Creates |
 |---|---|
 | `network.tf` | VPC `10.70.0.0/16`, public subnet `10.70.1.0/24`, private subnet `10.70.2.0/24` (no internet route), IGW, route tables, security group |
-| `compute.tf` + `cloud-init.yaml.tftpl` | Ubuntu 24.04 VM with k3s installed by cloud-init, Elastic IP, IMDSv2, encrypted disk |
+| `compute.tf` + `cloud-init.yaml.tftpl` | Ubuntu 24.04 VM (m7i-flex.large) with k3s installed by cloud-init, Elastic IP, IMDSv2, encrypted disk |
 | `iam.tf` | Node instance role (SSM, ECR pull, own secrets, buckets) and GitHub Actions OIDC role (ECR push, deploy via SSM). No access keys anywhere |
 | `registry.tf` | ECR repository (immutable tags, scan on push, lifecycle) |
 | `storage.tf` | Backup bucket (expires after 30 days, variant) and attachments bucket; private, encrypted, versioned |
@@ -30,7 +30,7 @@ prefix `dv-angelina-ivleva-2696` on every name.
 | `region` | `eu-central-1` | AWS region |
 | `vpc_cidr` | `10.70.0.0/16` | VPC CIDR (variant) |
 | `public_subnet_cidr` / `private_subnet_cidr` | `10.70.1.0/24` / `10.70.2.0/24` | subnets |
-| `instance_type` | `c7i-flex.large` | k3s node (2 vCPU, 4 GB, free-tier eligible) |
+| `instance_type` | `m7i-flex.large` | k3s node (2 vCPU, 8 GB, free-tier eligible type) |
 | `root_volume_gb` | `30` | node disk |
 | `github_repository` | `angelinaivleva/dv-angelina-ivleva-2696-campus-platform` | repo trusted by the CI role (name form) |
 | `github_repository_ids` | `angelinaivleva@239139820/...@1493984810` | same repo in the ID form of the OIDC `sub` claim |
