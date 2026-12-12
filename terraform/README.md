@@ -32,7 +32,8 @@ prefix `dv-angelina-ivleva-2696` on every name.
 | `public_subnet_cidr` / `private_subnet_cidr` | `10.70.1.0/24` / `10.70.2.0/24` | subnets |
 | `instance_type` | `c7i-flex.large` | k3s node (2 vCPU, 4 GB, free-tier eligible) |
 | `root_volume_gb` | `30` | node disk |
-| `github_repository` | `angelinaivleva/dv-angelina-ivleva-2696-campus-platform` | repo trusted by the CI role |
+| `github_repository` | `angelinaivleva/dv-angelina-ivleva-2696-campus-platform` | repo trusted by the CI role (name form) |
+| `github_repository_ids` | `angelinaivleva@239139820/...@1493984810` | same repo in the ID form of the OIDC `sub` claim |
 | `backup_retention_days` | `30` | backup expiry (variant) |
 
 Outputs: `public_ip`, `app_url`, `instance_id`, `vpc_id`, `vpc_cidr`, `subnets`,

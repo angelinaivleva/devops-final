@@ -92,15 +92,20 @@ data "aws_iam_policy_document" "github_assume" {
       variable = "token.actions.githubusercontent.com:aud"
       values   = ["sts.amazonaws.com"]
     }
-    # Only main, tags and the prod environment of this repo may deploy.
+    # Only main, tags and the deployment environments of this repo may deploy.
+    # GitHub's sub claim is "repo:owner@owner_id/repo@repo_id:..." (newer format, matched by ID)
+    # or "repo:owner/repo:..." (older format); both are accepted, nothing else.
     condition {
       test     = "StringLike"
       variable = "token.actions.githubusercontent.com:sub"
-      values = [
-        "repo:${var.github_repository}:ref:refs/heads/main",
-        "repo:${var.github_repository}:ref:refs/tags/v*",
-        "repo:${var.github_repository}:environment:*",
-      ]
+      values = flatten([
+        for r in [var.github_repository_ids, var.github_repository] : [
+          "repo:${r}:ref:refs/heads/main",
+          "repo:${r}:ref:refs/tags/v*",
+          "repo:${r}:environment:staging",
+          "repo:${r}:environment:prod",
+        ]
+      ])
     }
   }
 }
