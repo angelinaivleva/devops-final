@@ -6,6 +6,10 @@ and this project uses [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+- `ops/collect-evidence.sh`: read-only dump of cluster, registry, network, DB policy, secret
+  metadata (no values), backups and identity, for audits and the project report.
+
 ## [0.2.0] - 2026-12-12
 
 ### Security
