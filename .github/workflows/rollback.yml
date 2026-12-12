@@ -1,0 +1,41 @@
+# Rollback in one workflow run: Actions -> rollback -> Run workflow -> enter the tag
+# to go back to (a semver tag like v1.0.0, or a git SHA from ECR).
+name: rollback
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Image tag to roll back to (vX.Y.Z or git SHA)
+        required: true
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  rollback:
+    runs-on: ubuntu-latest
+    environment: prod
+    steps:
+      - uses: actions/checkout@v4
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.AWS_ROLE_ARN }}
+          aws-region: eu-central-1
+      - name: Check the image exists
+        env:
+          TAG: ${{ inputs.tag }}
+        run: |
+          aws ecr describe-images --repository-name dv-angelina-ivleva-2696-app --image-ids imageTag="$TAG" \
+            --query 'imageDetails[0].imageTags' --output text
+      - uses: ./.github/actions/deploy
+        with:
+          tag: ${{ inputs.tag }}
+          version: ${{ inputs.tag }}
+          ref: ${{ github.sha }}
+          instance-id: ${{ vars.K3S_INSTANCE_ID }}

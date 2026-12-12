@@ -1,0 +1,64 @@
+# Release: pushing a tag vX.Y.Z gives the already-built SHA image the semver tag,
+# creates a GitHub Release and deploys it to "prod" after a required approval.
+name: release
+
+on:
+  push:
+    tags: ["v*.*.*"]
+
+permissions:
+  contents: write # create the GitHub Release
+  id-token: write
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+env:
+  AWS_REGION: eu-central-1
+  ECR_REPOSITORY: dv-angelina-ivleva-2696-app
+
+jobs:
+  tag-image:
+    runs-on: ubuntu-latest
+    environment: staging
+    steps:
+      - uses: actions/checkout@v4
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.AWS_ROLE_ARN }}
+          aws-region: ${{ env.AWS_REGION }}
+      - id: ecr
+        uses: aws-actions/amazon-ecr-login@v2
+      - name: Add the semver tag to the image of this commit (build it if missing)
+        env:
+          REG: ${{ steps.ecr.outputs.registry }}/${{ env.ECR_REPOSITORY }}
+        run: |
+          if docker pull "$REG:$GITHUB_SHA"; then
+            echo "reusing image $GITHUB_SHA"
+          else
+            docker build -t "$REG:$GITHUB_SHA" . && docker push "$REG:$GITHUB_SHA"
+          fi
+          docker tag "$REG:$GITHUB_SHA" "$REG:$GITHUB_REF_NAME"
+          docker push "$REG:$GITHUB_REF_NAME"
+      - name: GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" --generate-notes --verify-tag || echo "release exists"
+
+  deploy-prod:
+    needs: tag-image
+    runs-on: ubuntu-latest
+    environment: prod # required reviewer approval is configured on this environment
+    steps:
+      - uses: actions/checkout@v4
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.AWS_ROLE_ARN }}
+          aws-region: ${{ env.AWS_REGION }}
+      - uses: ./.github/actions/deploy
+        with:
+          tag: ${{ github.ref_name }}
+          version: ${{ github.ref_name }}
+          ref: ${{ github.sha }}
+          instance-id: ${{ vars.K3S_INSTANCE_ID }}
