@@ -6,6 +6,8 @@ and this project uses [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-12
+
 ### Added
 - README: architecture diagram, deploy from zero, CI/CD, rollback, operations, troubleshooting;
   variant table links to the files that apply each value.
@@ -38,3 +40,6 @@ and this project uses [Semantic Versioning](https://semver.org/).
 
 ### Changed
 - Default `APP_NAME` is now "Thesis Topics".
+
+[Unreleased]: https://github.com/angelinaivleva/dv-angelina-ivleva-2696-campus-platform/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/angelinaivleva/dv-angelina-ivleva-2696-campus-platform/releases/tag/v0.1.0
