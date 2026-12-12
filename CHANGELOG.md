@@ -6,6 +6,8 @@ and this project uses [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-12
+
 ### Security
 - Pin `requests==2.34.2` (transitive via google-cloud-storage). The first attempt pinned 2.31.0 and
   was blocked by the required `dependency-audit (pip-audit)` gate (3 advisories).
@@ -50,5 +52,6 @@ and this project uses [Semantic Versioning](https://semver.org/).
 ### Changed
 - Default `APP_NAME` is now "Thesis Topics".
 
-[Unreleased]: https://github.com/angelinaivleva/dv-angelina-ivleva-2696-campus-platform/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/angelinaivleva/dv-angelina-ivleva-2696-campus-platform/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/angelinaivleva/dv-angelina-ivleva-2696-campus-platform/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/angelinaivleva/dv-angelina-ivleva-2696-campus-platform/releases/tag/v0.1.0
