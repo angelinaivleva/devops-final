@@ -12,7 +12,7 @@ Region `eu-central-1`. Paid from the AWS Free plan credits.
 | SSM Parameter Store | 5 standard parameters | free | |
 | NAT gateway, load balancer, EKS | none | — | avoided on purpose |
 
-Monthly estimate (AWS Pricing Calculator): _link and total to be added_.
+Monthly estimate ([AWS Pricing Calculator](https://calculator.aws/#/estimate?id=f57c96faba1441d0885594fedb0469fac3560086)): **90.38 USD/month** if the node runs 24/7 (EC2 m7i-flex.large + 30 GB gp3 86.60, public IPv4 3.65, S3 0.03, ECR 0.10). Stopping the node when not in use cuts the instance part in proportion; disk and IPv4 are still billed.
 
 ## Teardown
 

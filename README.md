@@ -7,10 +7,10 @@ PostgreSQL, secrets in SSM Parameter Store, CI/CD with security gates,
 Prometheus/Grafana monitoring and Loki logging.
 
 | | |
-|---|---|
-| Live app | http://18.193.252.9/ (only while the node is running) |
+| Live app | http://18.193.252.9/ (offline now: the platform was destroyed after the demo, see the video) |
+| Grafana | http://18.193.252.9/grafana (offline now, screenshots in the report) |
 | Grafana | http://18.193.252.9/grafana |
-| Demo video | _link added after recording_ |
+| Demo video | [youtu.be/FHyFRfhn5bo](https://youtu.be/FHyFRfhn5bo) (4:40, subtitled) |
 | Report | _PDF submitted separately_ |
 
 Built from the course template
